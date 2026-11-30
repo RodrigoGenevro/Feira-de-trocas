@@ -38,6 +38,7 @@ import javax.swing.border.LineBorder;
 import br.com.unimart.controller.FeiraController;
 import br.com.unimart.model.Usuario;
 import br.com.unimart.util.Theme;
+import br.com.unimart.view.components.PasswordFieldWithToggle;
 
 /**
  * Diálogo modal com abas para Login e Cadastro de usuários.
@@ -259,7 +260,7 @@ public class LoginCadastroDialog extends JDialog {
 
         panel.add(criarLabel("Senha"));
         panel.add(Box.createVerticalStrut(6));
-        panel.add(loginSenhaField);
+        panel.add(new PasswordFieldWithToggle(loginSenhaField));
         panel.add(Box.createVerticalStrut(24));
 
         entrarBtn = Theme.createButton("Entrar", Theme.GREEN, Color.WHITE);
@@ -303,12 +304,12 @@ public class LoginCadastroDialog extends JDialog {
 
         panel.add(criarLabel("Senha (mín. 6 caracteres) *"));
         panel.add(Box.createVerticalStrut(4));
-        panel.add(cadSenhaField);
+        panel.add(new PasswordFieldWithToggle(cadSenhaField));
         panel.add(Box.createVerticalStrut(9));
 
         panel.add(criarLabel("Confirmar senha *"));
         panel.add(Box.createVerticalStrut(4));
-        panel.add(cadConfirmarField);
+        panel.add(new PasswordFieldWithToggle(cadConfirmarField));
         panel.add(Box.createVerticalStrut(14));
 
         cadastrarBtn = Theme.createButton("Criar conta e entrar", Theme.GREEN, Color.WHITE);

@@ -26,6 +26,7 @@ import javax.swing.border.LineBorder;
 import br.com.unimart.controller.FeiraController;
 import br.com.unimart.model.Usuario;
 import br.com.unimart.util.Theme;
+import br.com.unimart.view.components.PasswordFieldWithToggle;
 
 /**
  * Modal para visualizar e alterar os dados do perfil do usuário logado.
@@ -105,12 +106,12 @@ public class PerfilDialog extends JDialog {
 
         form.add(criarLabel("Nova senha (deixe em branco para manter)"));
         form.add(Box.createVerticalStrut(4));
-        form.add(novaSenhaField);
+        form.add(new PasswordFieldWithToggle(novaSenhaField));
         form.add(Box.createVerticalStrut(10));
 
         form.add(criarLabel("Confirmar nova senha"));
         form.add(Box.createVerticalStrut(4));
-        form.add(confirmarSenhaField);
+        form.add(new PasswordFieldWithToggle(confirmarSenhaField));
         form.add(Box.createVerticalStrut(18));
 
         salvarBtn = Theme.createButton("Salvar alterações", Theme.GREEN, Color.WHITE);
